@@ -8,8 +8,7 @@ Inspect `flake.nix`, `flake.lock`, `devbox.json` and `devenv.nix` in VS Code wit
 
 - `flake.nix` manifests (`description`, `inputs`, `follows`, `nixConfig`, `outputs`, `devShells`, `packages`, `apps`, `overlays`, `nixosConfigurations`).
 - `flake.lock` JSON lockfiles (`nodes`, `root`, `locked` revisions, `narHash`, `lastModified`, transitive input edges).
-- `devbox.json` environment specs (`packages`, `env`, `shell.init_hook`, `shell.scripts`, `include`).
-- `devenv.nix` environment files (`packages`, `languages`, `services`, `env`, `enterShell`).
+- `devbox.json` and `devenv.nix` environment specs (`packages`, `languages`, `services`, `env`, `shell.init_hook`, `shell.scripts`, `include`).
 - Any matching file via the Command Palette or Explorer context menu (Open in Nix Flake & Devbox Viewer).
 - Nothing to install, no Nix or Devbox binary invoked, no cloud or network calls.
 

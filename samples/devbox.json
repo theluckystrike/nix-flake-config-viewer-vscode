@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.13.6/.schema/devbox.schema.json",
+  "packages": [
+    "nodejs@22.11.0",
+    "ripgrep@latest"
+  ],
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "shell": {
+    "scripts": {
+      "test": ["npm test"]
+    }
+  }
+}

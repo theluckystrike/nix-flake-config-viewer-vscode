@@ -1,0 +1,320 @@
+{
+  "name": "zovo-nix-flake-config-viewer",
+  "displayName": "Nix Flake & Devbox Viewer",
+  "description": "Inspect flake.nix, flake.lock, devbox.json and devenv.nix offline in VS Code: inputs and follows graph, lockfile pins, devShells summary and pinning hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/nix-flake-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/nix-flake-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/nix-flake-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "nix",
+    "flake",
+    "flake-lock",
+    "devbox",
+    "devenv",
+    "nixos",
+    "reproducible",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-nixview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-nixview.viewer",
+        "displayName": "Nix Flake & Devbox Viewer",
+        "selector": [
+          {
+            "filenamePattern": "flake.nix"
+          },
+          {
+            "filenamePattern": "flake.lock"
+          },
+          {
+            "filenamePattern": "devbox.json"
+          },
+          {
+            "filenamePattern": "devenv.nix"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoNixview.openWith",
+        "title": "Open in Nix Flake & Devbox Viewer",
+        "category": "Nix Flake & Devbox Viewer",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoNixview.openSample",
+        "title": "Open the Sample flake.nix",
+        "category": "Nix Flake & Devbox Viewer"
+      },
+      {
+        "command": "zovoNixview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Nix Flake & Devbox Viewer"
+      },
+      {
+        "command": "zovoNixview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Nix Flake & Devbox Viewer"
+      },
+      {
+        "command": "zovoNixview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Nix Flake & Devbox Viewer"
+      },
+      {
+        "command": "zovoNixview.auditNixConfig",
+        "title": "Audit Nix Flake & Devbox security (Pro, 1 free try)",
+        "category": "Nix Flake & Devbox Viewer"
+      },
+      {
+        "command": "zovoNixview.diffNixConfigs",
+        "title": "Compare two Nix Flake or Devbox configs (Pro, 1 free try)",
+        "category": "Nix Flake & Devbox Viewer"
+      },
+      {
+        "command": "zovoNixview.exportNixInventory",
+        "title": "Export Nix Flake & Devbox inventory (Pro, 1 free try)",
+        "category": "Nix Flake & Devbox Viewer"
+      },
+      {
+        "command": "zovoNixview.zovoPro.auditNixConfig",
+        "title": "Zovo Pro: Audit Nix Flake & Devbox security"
+      },
+      {
+        "command": "zovoNixview.zovoPro.diffNixConfigs",
+        "title": "Zovo Pro: Compare two Nix Flake or Devbox configs"
+      },
+      {
+        "command": "zovoNixview.zovoPro.exportNixInventory",
+        "title": "Zovo Pro: Export Nix Flake & Devbox inventory"
+      },
+      {
+        "command": "zovoNixview.zovoTitle.auditNixConfig",
+        "title": "Zovo Pro: Audit Nix Flake & Devbox security"
+      },
+      {
+        "command": "zovoNixview.zovoTitle.diffNixConfigs",
+        "title": "Zovo Pro: Compare two Nix Flake or Devbox configs"
+      },
+      {
+        "command": "zovoNixview.zovoTitle.exportNixInventory",
+        "title": "Zovo Pro: Export Nix Flake & Devbox inventory"
+      },
+      {
+        "command": "zovoNixview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNixview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNixview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNixview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNixview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNixview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoNixview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoNixview.zovoTitle.auditNixConfig",
+          "when": "activeCustomEditorId == 'zovo-nixview.viewer' && config.zovoNixview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoNixview.zovoTitle.diffNixConfigs",
+          "when": "activeCustomEditorId == 'zovo-nixview.viewer' && config.zovoNixview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoNixview.zovoTitle.exportNixInventory",
+          "when": "activeCustomEditorId == 'zovo-nixview.viewer' && config.zovoNixview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoNixview.openWith",
+          "when": "resourceFilename =~ /^(flake\\.nix|flake\\.lock|devbox\\.json|devenv\\.nix)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoNixview.zovoPro.auditNixConfig",
+          "when": "resourceFilename =~ /^(flake\\.nix|flake\\.lock|devbox\\.json|devenv\\.nix)$/i && !explorerResourceIsFolder && config.zovoNixview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoNixview.zovoPro.diffNixConfigs",
+          "when": "resourceFilename =~ /^(flake\\.nix|flake\\.lock|devbox\\.json|devenv\\.nix)$/i && !explorerResourceIsFolder && config.zovoNixview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoNixview.zovoPro.exportNixInventory",
+          "when": "resourceFilename =~ /^(flake\\.nix|flake\\.lock|devbox\\.json|devenv\\.nix)$/i && !explorerResourceIsFolder && config.zovoNixview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoNixview.auditNixConfig",
+          "when": "config.zovoNixview.showProTools"
+        },
+        {
+          "command": "zovoNixview.diffNixConfigs",
+          "when": "config.zovoNixview.showProTools"
+        },
+        {
+          "command": "zovoNixview.exportNixInventory",
+          "when": "config.zovoNixview.showProTools"
+        },
+        {
+          "command": "zovoNixview.zovoPro.auditNixConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoNixview.zovoPro.diffNixConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoNixview.zovoPro.exportNixInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoNixview.zovoTitle.auditNixConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoNixview.zovoTitle.diffNixConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoNixview.zovoTitle.exportNixInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Nix Flake & Devbox Viewer",
+      "properties": {
+        "zovoNixview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Nix flake and Devbox files up to this size open in Nix Flake & Devbox Viewer."
+        },
+        "zovoNixview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed inputs, lock nodes, packages and outputs shown on one page."
+        },
+        "zovoNixview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Nix security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoNixview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Nix flake or Devbox files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoNixview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.nixview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoNixview.start",
+        "title": "Get started with Nix Flake & Devbox Viewer",
+        "description": "Inspect flake.nix, flake.lock, devbox.json and devenv.nix offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Nix Flake or Devbox file",
+            "description": "Click any flake.nix, flake.lock, devbox.json or devenv.nix file in the Explorer, or run Open in Nix Flake & Devbox Viewer.\n[Open the sample flake.nix](command:zovoNixview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A flake.nix file open in the viewer showing the inputs and follows graph, lockfile pins, and pinning hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoNixview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
